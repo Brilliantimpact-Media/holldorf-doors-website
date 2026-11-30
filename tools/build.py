@@ -78,7 +78,7 @@ def header(root, home, current=''):
 
 <header class="site-header" id="top">
   <div class="wrap site-header__in">
-    <a class="brand" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home">{lockup()}</a>
+    <a class="brand" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home"><img class="brand__badge" src="{root}assets/img/logo-nav-120.webp" srcset="{root}assets/img/logo-nav-120.webp 1x, {root}assets/img/logo-nav-240.webp 2x" alt="Holldorf Garage Doors" width="176" height="120"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="{home}#services">Services</a>
       <a href="{home}#builder">Door Builder</a>

@@ -678,3 +678,5 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 .bat__count { font: 800 .9rem/1 var(--head); letter-spacing: .1em; min-width: 3.2em; text-align: center; }
 .towns .towns__mn { border: 2px dashed var(--red); color: var(--white); }
 @media (max-width: 1020px) { .why__logo { width: 120px; } }
+.brand__badge { display: block; height: 62px; width: auto; margin: 6px 0; }
+@media (max-width: 1020px) { .brand__badge { height: 52px; margin: 5px 0; } }
