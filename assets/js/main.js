@@ -276,5 +276,28 @@
     });
   });
 
+  /* ---------- Service area: click a town to see it on the map ---------- */
+  (function () {
+    var map = $('#area-map'), towns = $$('.towns .town');
+    if (!map || !towns.length) return;
+    var now = $('.town-pick__now b'), name = $('.town-pick__name'), cta = $('.town-pick__cta'), picked = 'Baldwin';
+    towns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        towns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+        var q = btn.dataset.q, mn = btn.classList.contains('town--mn');
+        picked = mn ? '' : q.replace(/, WI$/, '');
+        map.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=' + btn.dataset.z + '&output=embed';
+        map.title = 'Map of ' + q;
+        now.textContent = q;
+        name.textContent = mn ? 'Minnesota' : picked;
+      });
+    });
+    // Carry the town into the estimate form
+    cta.addEventListener('click', function () {
+      var f = $('#estimate input[name="town"]');
+      if (f && picked) f.value = picked;
+    });
+  })();
+
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();

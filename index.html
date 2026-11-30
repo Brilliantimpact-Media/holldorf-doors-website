@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202611301534">
+<link rel="stylesheet" href="assets/css/site.css?v=202611301542">
 <script>
   /* The garage-door intro plays on every load of the homepage (refresh included).
      Skipped only when arriving at a section link like /#services, so those land straight on the section. */
@@ -353,12 +353,13 @@
         <p class="kicker"><span class="kick"><svg class="kick__roof" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19 50 1.5 99 19"/></svg><span class="kick__bay"><span class="kick__text">Service area</span><span class="kick__door" aria-hidden="true"></span></span></span></p>
         <h2>Based in Baldwin.<br>Working western Wisconsin and Minnesota.</h2>
         <p>We're out of Baldwin in St. Croix County and regularly work the towns around it, and we take jobs across the river in Minnesota too. Don't see your town? Call anyway. If we can get there, we'll come.</p>
-        <ul class="towns">
-          <li>Baldwin</li><li>Hammond</li><li>Woodville</li><li>Roberts</li><li>Hudson</li><li>New Richmond</li><li>River Falls</li><li>Glenwood City</li><li>Spring Valley</li><li>Menomonie</li><li>Wilson</li><li>Ellsworth</li><li>Somerset</li><li>Houlton</li><li>Amery</li><li>Clear Lake</li><li class="towns__mn">+ Minnesota</li>
+        <ul class="towns" aria-label="Towns we serve. Pick one to see it on the map.">
+          <li><button type="button" class="town" data-q="Baldwin, WI" data-z="11" aria-pressed="true">Baldwin</button></li><li><button type="button" class="town" data-q="Hammond, WI" data-z="11" aria-pressed="false">Hammond</button></li><li><button type="button" class="town" data-q="Woodville, WI" data-z="11" aria-pressed="false">Woodville</button></li><li><button type="button" class="town" data-q="Roberts, WI" data-z="11" aria-pressed="false">Roberts</button></li><li><button type="button" class="town" data-q="Hudson, WI" data-z="11" aria-pressed="false">Hudson</button></li><li><button type="button" class="town" data-q="New Richmond, WI" data-z="11" aria-pressed="false">New Richmond</button></li><li><button type="button" class="town" data-q="River Falls, WI" data-z="11" aria-pressed="false">River Falls</button></li><li><button type="button" class="town" data-q="Glenwood City, WI" data-z="11" aria-pressed="false">Glenwood City</button></li><li><button type="button" class="town" data-q="Spring Valley, WI" data-z="11" aria-pressed="false">Spring Valley</button></li><li><button type="button" class="town" data-q="Menomonie, WI" data-z="11" aria-pressed="false">Menomonie</button></li><li><button type="button" class="town" data-q="Wilson, WI" data-z="11" aria-pressed="false">Wilson</button></li><li><button type="button" class="town" data-q="Ellsworth, WI" data-z="11" aria-pressed="false">Ellsworth</button></li><li><button type="button" class="town" data-q="Somerset, WI" data-z="11" aria-pressed="false">Somerset</button></li><li><button type="button" class="town" data-q="Houlton, WI" data-z="11" aria-pressed="false">Houlton</button></li><li><button type="button" class="town" data-q="Amery, WI" data-z="11" aria-pressed="false">Amery</button></li><li><button type="button" class="town" data-q="Clear Lake, WI" data-z="11" aria-pressed="false">Clear Lake</button></li><li><button type="button" class="town town--mn" data-q="Minnesota" data-z="7" aria-pressed="false">+ Minnesota</button></li>
         </ul>
+        <p class="town-pick" aria-live="polite"><span class="town-pick__now">On the map: <b>Baldwin, WI</b></span><a class="town-pick__cta" href="#estimate">Free estimate in <span class="town-pick__name">Baldwin</span> <svg><use href="#i-arrow"/></svg></a></p>
       </div>
       <div class="area__map" data-reveal>
-        <iframe title="Map of Baldwin, Wisconsin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Baldwin,+WI+54002&amp;z=9&amp;output=embed"></iframe>
+        <iframe id="area-map" title="Map of Baldwin, Wisconsin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Baldwin,+WI+54002&amp;z=9&amp;output=embed"></iframe>
       </div>
     </div>
   </section>
@@ -492,9 +493,9 @@
   <button class="lb-nav lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
 </div>
 
-<script src="assets/js/builder.js?v=202611301534" defer></script>
-<script src="assets/js/main.js?v=202611301534" defer></script>
-<script src="assets/js/estimate.js?v=202611301534" defer></script>
+<script src="assets/js/builder.js?v=202611301542" defer></script>
+<script src="assets/js/main.js?v=202611301542" defer></script>
+<script src="assets/js/estimate.js?v=202611301542" defer></script>
 <!-- /BUILD:footer -->
 </body>
 </html>
