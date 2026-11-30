@@ -668,7 +668,6 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 .size-box em { position: absolute; right: 12px; bottom: 15px; font: 700 .8rem/1 var(--body); font-style: normal; opacity: .6; pointer-events: none; }
 .sizes__x { font: 800 1.3rem/1 var(--head); padding-bottom: 12px; opacity: .6; }
 .sizes__hint { margin: 8px 0 0; font-size: .82rem; opacity: .7; }
-.why__logo { display: block; width: 150px; height: auto; margin: 0 0 14px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.12)); }
 .footer__logo img { display: block; width: 120px; height: auto; }
 .bat__nav { display: inline-flex; align-items: center; gap: 10px; }
 .bat__arrow { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
@@ -677,7 +676,6 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 .bat__arrow:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .bat__count { font: 800 .9rem/1 var(--head); letter-spacing: .1em; min-width: 3.2em; text-align: center; }
 .towns .towns__mn { border: 2px dashed var(--red); color: var(--white); }
-@media (max-width: 1020px) { .why__logo { width: 120px; } }
 .brand__badge { display: block; height: 62px; width: auto; margin: 6px 0; }
 @media (max-width: 1020px) { .brand__badge { height: 52px; margin: 5px 0; } }
 /* Intro door: Taden's logo mounted on the door */
