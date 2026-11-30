@@ -97,7 +97,7 @@ def footer(root, home):
     return f'''<footer class="site-footer">
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <a class="footer__logo" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home"><img src="{root}assets/img/logo-400.webp" alt="Holldorf Garage Doors logo" width="400" height="350" loading="lazy"></a>
+      <a class="footer__logo" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home"><img src="{root}assets/img/logo-400.webp" alt="Holldorf Garage Doors logo" width="400" height="328" loading="lazy"></a>
       <p class="footer__blurb">Garage door sales, installation and repairs. Baldwin, WI.</p>
     </div>
     <ul class="footer__list">
