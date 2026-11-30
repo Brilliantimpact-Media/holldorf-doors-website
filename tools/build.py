@@ -153,7 +153,7 @@ def home_work():
     <div class="wrap">
       <header class="section-head section-head--center section-head--tight" data-reveal>
         {kicker('Our work')}
-        <h2>Doors we've hung.</h2>
+        <h2>Doors we've installed.</h2>
         <p>Real doors on homes, shops and pole buildings around Baldwin. Pick a type to see the full set.</p>
       </header>
       <div class="mosaic" data-reveal>

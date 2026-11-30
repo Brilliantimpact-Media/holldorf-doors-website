@@ -55,7 +55,7 @@
   ];
   var EXPECT = {
     'New door': 'We measure the opening, headroom and side room so the door and track fit right the first time.',
-    'Replace my door': 'We pull the old door, check the framing and seal, hang the new one and haul the old one away.',
+    'Replace my door': 'We pull the old door, check the framing and seal, install the new one and haul the old one away.',
     'Repair': 'We find what failed and why, and check the springs, cables and rollers that tend to go next.',
     'Opener': 'We match the opener to your door’s size and weight and set the safety eyes and force limits.',
     'Commercial or pole building': 'We size the door, track and spring setup for the building and how often it opens.'
