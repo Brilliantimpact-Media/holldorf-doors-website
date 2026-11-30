@@ -417,7 +417,7 @@ def build_index():
         'sprite': SPRITE, 'header': header('', ''), 'work': home_work(), 'estimate': estimate_block('', 'h2'),
         'footer': footer('', '') + f'\n\n<script src="assets/js/builder.js?v={VERSION}" defer></script>\n<script src="assets/js/main.js?v={VERSION}" defer></script>\n<script src="assets/js/estimate.js?v={VERSION}" defer></script>',
         'hero-drawing': hero_svg(),
-        'intro-badge': plate(),
+        'intro-badge': '<img class="di-logo" src="assets/img/logo-800.webp" srcset="assets/img/logo-400.webp 400w, assets/img/logo-800.webp 800w" sizes="(max-width: 700px) 70vw, 440px" alt="" width="800" height="656" fetchpriority="high" decoding="async">',
         'before-after': before_after(),
     }
     for name, content in blocks.items():
