@@ -234,25 +234,44 @@
     setSym('bang');
   }
 
-  /* ---------- Before / after toggle ---------- */
+  /* ---------- Before / after: toggle, plus arrows when there are several jobs ---------- */
   $$('.bat').forEach(function (fig) {
     var tag = $('.bat__tag', fig), btns = $$('.bat__switch button', fig), busy = false;
+    var slides = $$('.bat__slide', fig), cur = 0, cap = $('.bat__cap', fig), count = $('.bat__count', fig);
     var show = function (state) {
       fig.dataset.state = state;
       tag.textContent = state === 'after' ? 'After' : 'Before';
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === state); });
+    };
+    // The door drops over the photo, the photo changes while it's shut, then the door lifts
+    var swap = function (fn) {
+      if (reduced) { fn(); return; }
+      busy = true;
+      fig.classList.toggle('is-swapping', false); void fig.offsetWidth;
+      fig.classList.add('is-swapping');
+      setTimeout(fn, 600);
+      setTimeout(function () { fig.classList.toggle('is-swapping', false); busy = false; }, 1400);
     };
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var want = btn.dataset.show;
         if (busy || fig.dataset.state === want) return;
         btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
-        if (reduced) { show(want); return; }
-        // The door drops over the photo, the photo swaps while it's shut, then the door lifts
-        busy = true;
-        fig.classList.remove('is-swapping'); void fig.offsetWidth;
-        fig.classList.add('is-swapping');
-        setTimeout(function () { show(want); }, 600);
-        setTimeout(function () { fig.classList.remove('is-swapping'); busy = false; }, 1400);
+        swap(function () { show(want); });
+      });
+    });
+    var go = function (i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.hidden = k !== cur; s.classList.toggle('is-active', k === cur); });
+      show('before');
+      if (cap) cap.textContent = slides[cur].dataset.cap || '';
+      if (count) count.textContent = (cur + 1) + ' / ' + slides.length;
+    };
+    $$('.bat__arrow', fig).forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (busy) return;
+        var to = cur + Number(a.dataset.step);
+        swap(function () { go(to); });
       });
     });
   });

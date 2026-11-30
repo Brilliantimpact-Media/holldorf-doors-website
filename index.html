@@ -16,15 +16,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Holldorf Garage Doors | Baldwin, WI">
 <meta property="og:description" content="New doors, repairs and openers for homes, shops and pole buildings. Free estimates.">
-<meta property="og:image" content="https://brilliantimpact-media.github.io/holldorf-doors-website/assets/img/share-card.jpg">
+<meta property="og:image" content="https://brilliantimpact-media.github.io/holldorf-doors-website/assets/img/share-card-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Holldorf Garage Doors: garage doors, hung right. Sales, installation, repairs and openers. Baldwin, WI. 715-928-3002">
-<meta name="twitter:image" content="https://brilliantimpact-media.github.io/holldorf-doors-website/assets/img/share-card.jpg">
+<meta property="og:image:alt" content="Holldorf Garage Doors: garage doors, done right. Sales, installation, repairs and openers. Baldwin, WI. 715-928-3002">
+<meta name="twitter:image" content="https://brilliantimpact-media.github.io/holldorf-doors-website/assets/img/share-card-2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202611181531">
+<link rel="stylesheet" href="assets/css/site.css?v=202611301458">
 <script>
   /* The garage-door intro plays on every load of the homepage (refresh included).
      Skipped only when arriving at a section link like /#services, so those land straight on the section. */
@@ -42,9 +42,9 @@
   "description": "Residential and commercial garage door installation, repair, and opener service.",
   "telephone": "+1-715-928-3002",
   "email": "holldorfgaragedoors@gmail.com",
-  "image": "assets/img/share-card.jpg",
+  "image": "assets/img/share-card-2.jpg",
   "address": {"@type": "PostalAddress", "addressLocality": "Baldwin", "addressRegion": "WI", "postalCode": "54002", "addressCountry": "US"},
-  "areaServed": ["Baldwin, WI", "St. Croix County, WI", "Pierce County, WI", "Dunn County, WI"],
+  "areaServed": ["Baldwin, WI", "St. Croix County, WI", "Pierce County, WI", "Dunn County, WI", "Polk County, WI", "Somerset, WI", "Houlton, WI", "Amery, WI", "Clear Lake, WI", "Minnesota"],
   "founder": {"@type": "Person", "name": "Taden Holldorf"},
   "sameAs": ["https://www.facebook.com/p/Holldorf-Garage-Doors-LLC-61573275539430/"],
   "logo": "assets/img/logo-800.webp",
@@ -121,8 +121,8 @@
     <div class="wrap hero__in">
       <div class="hero__copy">
         <p class="hero__kicker"><span>Baldwin, WI</span><span>Residential</span><span>Commercial</span></p>
-        <h1 class="hero__title">Garage doors, <span>hung right.</span></h1>
-        <p class="hero__lede">Sales, installation and repairs for homes, shops and pole buildings. Fast, affordable, and done right the first time.</p>
+        <h1 class="hero__title">Garage doors, <span>done right.</span></h1>
+        <p class="hero__lede">Sales, installation and repairs for homes, shops and pole buildings. Fast, fair, and built to last.</p>
         <div class="hero__ctas">
           <a class="btn btn--red" href="tel:+17159283002"><svg><use href="#i-phone"/></svg> 715-928-3002</a>
           <a class="btn btn--ghost" href="#estimate">Free estimate <svg><use href="#i-arrow"/></svg></a>
@@ -192,7 +192,7 @@
       <header class="section-head section-head--light section-head--center section-head--tight" data-reveal>
         <p class="kicker"><span class="kick"><svg class="kick__roof" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19 50 1.5 99 19"/></svg><span class="kick__bay"><span class="kick__text">Door Builder</span><span class="kick__door" aria-hidden="true"></span></span></span></p>
         <h2>Build your door before we hang it.</h2>
-        <p>Pick a style, finish, windows and siding, then send it with your estimate.</p>
+        <p>Pick a style, finish and windows, type in your door size, then send it with your estimate.</p>
       </header>
       <div class="builder__grid" data-reveal>
         <div class="builder__stage">
@@ -239,28 +239,13 @@
             </div>
           </fieldset>
           <fieldset>
-            <legend>Size</legend>
-            <div class="chips">
-              <label><input type="radio" name="size" value="9x7"><span>9&times;7 single</span></label>
-              <label><input type="radio" name="size" value="16x7" checked><span>16&times;7 double</span></label>
-              <label><input type="radio" name="size" value="10x10"><span>10&times;10 shop</span></label>
-              <label><input type="radio" name="size" value="12x12"><span>12&times;12 barn</span></label>
+            <legend>Size <small>(feet)</small></legend>
+            <div class="sizes">
+              <label class="size-box"><span>Width</span><input type="number" name="width" inputmode="decimal" min="6" max="40" step="0.5" placeholder="16"><em>ft</em></label>
+              <span class="sizes__x" aria-hidden="true">&times;</span>
+              <label class="size-box"><span>Height</span><input type="number" name="height" inputmode="decimal" min="6" max="20" step="0.5" placeholder="7"><em>ft</em></label>
             </div>
-          </fieldset>
-          <fieldset>
-            <legend>Your siding</legend>
-            <div class="swatches swatches--sm">
-              <label title="Gray lap"><input type="radio" name="siding" value="gray" checked><span style="--sw:#5d666e"></span><em>Gray</em></label>
-              <label title="White lap"><input type="radio" name="siding" value="white"><span style="--sw:#e7e5df"></span><em>White</em></label>
-              <label title="Tan lap"><input type="radio" name="siding" value="tan"><span style="--sw:#c8b48e"></span><em>Tan</em></label>
-              <label title="Blue lap"><input type="radio" name="siding" value="blue"><span style="--sw:#3e5169"></span><em>Blue</em></label>
-              <label title="Sage lap"><input type="radio" name="siding" value="sage"><span style="--sw:#7b876c"></span><em>Sage</em></label>
-              <label title="Brown board &amp; batten"><input type="radio" name="siding" value="batten"><span style="--sw:#5a4434"></span><em>Batten</em></label>
-              <label title="Red steel"><input type="radio" name="siding" value="red"><span style="--sw:#9c2b22"></span><em>Red steel</em></label>
-              <label title="Gray steel"><input type="radio" name="siding" value="steel"><span style="--sw:#7c848b"></span><em>Gray steel</em></label>
-              <label title="Black steel"><input type="radio" name="siding" value="black"><span style="--sw:#25292d"></span><em>Black steel</em></label>
-            </div>
-            <label class="toggle"><input type="checkbox" name="stone"><span></span>Add stone wainscot</label>
+            <p class="sizes__hint">Type any size. Common: 9&times;7 single, 16&times;7 double, 10&times;10 or 12&times;12 shop.</p>
           </fieldset>
           <p class="builder__note">Illustration only. Exact styles and colors depend on the door line; we'll walk you through them at the estimate.</p>
         </form>
@@ -329,10 +314,10 @@
   <!-- ============ Why ============ -->
   <section class="section why">
     <div class="wrap why__grid">
+<!-- BUILD:before-after -->
       <figure class="bat" data-reveal data-state="before">
         <div class="bat__frame">
-          <img class="bat__img bat__img--before" loading="lazy" src="assets/img/photos/before-after-before-1152.webp" srcset="assets/img/photos/before-after-before-700.webp 700w, assets/img/photos/before-after-before-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="Before: three worn, stained carriage-style garage doors" width="1152" height="490">
-          <img class="bat__img bat__img--after" loading="lazy" src="assets/img/photos/before-after-after-1152.webp" srcset="assets/img/photos/before-after-after-700.webp 700w, assets/img/photos/before-after-after-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="After: three new almond raised-panel garage doors on the same garage" width="1152" height="490">
+          <div class="bat__slide is-active" data-cap="Three-door replacement"><img class="bat__img bat__img--before" loading="lazy" src="assets/img/photos/before-after-before-1152.webp" srcset="assets/img/photos/before-after-before-700.webp 700w, assets/img/photos/before-after-before-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="Before: three worn, stained carriage-style garage doors" width="1152" height="490"><img class="bat__img bat__img--after" loading="lazy" src="assets/img/photos/before-after-after-1152.webp" srcset="assets/img/photos/before-after-after-700.webp 700w, assets/img/photos/before-after-after-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="After: three new almond raised-panel garage doors on the same garage" width="1152" height="490"></div>
           <span class="bat__tag" aria-live="polite">Before</span>
           <div class="bat__door" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span class="bat__plate"><svg viewBox="0 0 64 56" aria-hidden="true"><path class="hd-mark__house" d="M32 2.5 1.5 22.5V29H6v25h52V29h4.5v-6.5Z"/><rect class="hd-mark__door" x="14" y="30" width="36" height="24"/><g class="hd-mark__panels"><rect x="17" y="33" width="30" height="3.2"/><rect x="17" y="38" width="30" height="3.2"/><rect x="17" y="43" width="30" height="3.2"/><rect x="17" y="48" width="30" height="3.2"/></g></svg>Holldorf</span></div>
         </div>
@@ -345,9 +330,11 @@
           <figcaption class="bat__cap">Three-door replacement</figcaption>
         </div>
       </figure>
-      <div data-reveal>
+<!-- /BUILD:before-after -->
+      <div class="why__copy" data-reveal>
+        <img class="why__logo" src="assets/img/logo-400.webp" alt="Holldorf Garage Doors logo: Taden Holldorf, 715-928-3002" width="400" height="350" loading="lazy">
         <p class="kicker"><span class="kick"><svg class="kick__roof" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19 50 1.5 99 19"/></svg><span class="kick__bay"><span class="kick__text">Why Holldorf</span><span class="kick__door" aria-hidden="true"></span></span></span></p>
-        <h2>Local owner. Fair price.<br>Done right the first time.</h2>
+        <h2>Local owner. Fair price.<br>Work you can count on.</h2>
         <p class="why__lede">Holldorf Garage Doors is run by Taden Holldorf out of Baldwin. When you call, you’re talking to the guy who’ll be hanging your door.</p>
         <ul class="checks">
           <li><svg><use href="#i-check"/></svg><div><b>Free, straight estimates.</b> You'll know what it costs before we start, with no surprise add-ons.</div></li>
@@ -365,10 +352,10 @@
     <div class="wrap area__grid">
       <div data-reveal>
         <p class="kicker"><span class="kick"><svg class="kick__roof" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19 50 1.5 99 19"/></svg><span class="kick__bay"><span class="kick__text">Service area</span><span class="kick__door" aria-hidden="true"></span></span></span></p>
-        <h2>Based in Baldwin.<br>Working all over western Wisconsin.</h2>
-        <p>We're out of Baldwin in St. Croix County and regularly work the towns around it. Don't see yours? Call anyway. If we can get there, we'll come.</p>
+        <h2>Based in Baldwin.<br>Working western Wisconsin and Minnesota.</h2>
+        <p>We're out of Baldwin in St. Croix County and regularly work the towns around it, and we take jobs across the river in Minnesota too. Don't see your town? Call anyway. If we can get there, we'll come.</p>
         <ul class="towns">
-          <li>Baldwin</li><li>Hammond</li><li>Woodville</li><li>Roberts</li><li>Hudson</li><li>New Richmond</li><li>River Falls</li><li>Glenwood City</li><li>Spring Valley</li><li>Menomonie</li><li>Wilson</li><li>Ellsworth</li>
+          <li>Baldwin</li><li>Hammond</li><li>Woodville</li><li>Roberts</li><li>Hudson</li><li>New Richmond</li><li>River Falls</li><li>Glenwood City</li><li>Spring Valley</li><li>Menomonie</li><li>Wilson</li><li>Ellsworth</li><li>Somerset</li><li>Houlton</li><li>Amery</li><li>Clear Lake</li><li class="towns__mn">+ Minnesota</li>
         </ul>
       </div>
       <div class="area__map" data-reveal>
@@ -477,7 +464,7 @@
 <footer class="site-footer">
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <a class="footer__logo" href="#top" aria-label="Holldorf Garage Doors, home"><span class="hd-lockup"><svg class="hd-lockup__icon" viewBox="0 0 64 56" aria-hidden="true"><path class="hd-mark__house" d="M32 2.5 1.5 22.5V29H6v25h52V29h4.5v-6.5Z"/><path class="hd-mark__trim" d="M32 9.5 8.5 25h47Z"/><rect class="hd-mark__door" x="14" y="30" width="36" height="24"/><g class="hd-mark__panels"><rect x="17" y="33" width="30" height="3.2"/><rect x="17" y="38" width="30" height="3.2"/><rect x="17" y="43" width="30" height="3.2"/><rect x="17" y="48" width="30" height="3.2"/></g></svg><span class="hd-lockup__words"><span class="hd-lockup__name">Holldorf</span><span class="hd-lockup__sub">Garage Doors LLC</span></span></span></a>
+      <a class="footer__logo" href="#top" aria-label="Holldorf Garage Doors, home"><img src="assets/img/logo-400.webp" alt="Holldorf Garage Doors logo" width="400" height="350" loading="lazy"></a>
       <p class="footer__blurb">Garage door sales, installation and repairs. Baldwin, WI.</p>
     </div>
     <ul class="footer__list">
@@ -506,9 +493,9 @@
   <button class="lb-nav lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
 </div>
 
-<script src="assets/js/builder.js?v=202611181531" defer></script>
-<script src="assets/js/main.js?v=202611181531" defer></script>
-<script src="assets/js/estimate.js?v=202611181531" defer></script>
+<script src="assets/js/builder.js?v=202611301458" defer></script>
+<script src="assets/js/main.js?v=202611301458" defer></script>
+<script src="assets/js/estimate.js?v=202611301458" defer></script>
 <!-- /BUILD:footer -->
 </body>
 </html>

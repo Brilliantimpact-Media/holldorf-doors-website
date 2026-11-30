@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the social share image (the preview when the link is posted) to assets/img/share-card.jpg.
+"""Render the social share image (the preview when the link is posted) to assets/img/share-card-2.jpg.
 
     python3 tools/share_card.py
 
@@ -57,7 +57,7 @@ HTML = '''<!doctype html><html><head><meta charset="utf-8">
 <div class="top"></div>
 <div class="left">
   <div class="lockup">%(mark)s<div><div class="name">Holldorf</div><div class="sub">Garage Doors LLC</div></div></div>
-  <h1>Garage doors,<br><span>hung right.</span></h1>
+  <h1>Garage doors,<br><span>done right.</span></h1>
   <p class="what">Sales &middot; Installation &middot; Repairs &middot; Openers</p>
   <div class="row">
     <div class="phone"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>715-928-3002</div>
@@ -78,8 +78,8 @@ def main():
                         '--virtual-time-budget=6000', f'--screenshot={shot}', page.as_uri()],
                        check=True, capture_output=True)
         im = Image.open(shot).convert('RGB').crop((0, 0, W, H))
-        im.save(ROOT / 'assets/img/share-card.jpg', 'JPEG', quality=88, optimize=True, progressive=True)
-    print('wrote assets/img/share-card.jpg', im.size)
+        im.save(ROOT / 'assets/img/share-card-2.jpg', 'JPEG', quality=88, optimize=True, progressive=True)
+    print('wrote assets/img/share-card-2.jpg', im.size)
 
 
 if __name__ == '__main__':

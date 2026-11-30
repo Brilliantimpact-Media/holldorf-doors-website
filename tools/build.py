@@ -39,8 +39,8 @@ esc = lambda t: html.escape(t, quote=True)
 amp = lambda t: t.replace('&', '&amp;')
 OG_TAGS = '''<meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Holldorf Garage Doors: garage doors, hung right. Sales, installation, repairs and openers. Baldwin, WI. 715-928-3002">
-<meta name="twitter:image" content="'''+SITE+'''assets/img/share-card.jpg">'''
+<meta property="og:image:alt" content="Holldorf Garage Doors: garage doors, done right. Sales, installation, repairs and openers. Baldwin, WI. 715-928-3002">
+<meta name="twitter:image" content="'''+SITE+'''assets/img/share-card-2.jpg">'''
 ON, ON_PAGE = ' class="is-on"', ' class="is-on" aria-current="page"'
 
 BUSINESS = {
@@ -97,7 +97,7 @@ def footer(root, home):
     return f'''<footer class="site-footer">
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <a class="footer__logo" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home">{lockup()}</a>
+      <a class="footer__logo" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home"><img src="{root}assets/img/logo-400.webp" alt="Holldorf Garage Doors logo" width="400" height="350" loading="lazy"></a>
       <p class="footer__blurb">Garage door sales, installation and repairs. Baldwin, WI.</p>
     </div>
     <ul class="footer__list">
@@ -186,11 +186,11 @@ def head(root, title, desc, path, ld=(), noindex=False):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}assets/img/share-card.jpg">
+<meta property="og:image" content="{SITE}assets/img/share-card-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Holldorf Garage Doors: garage doors, hung right. Sales, installation, repairs and openers. Baldwin, WI. 715-928-3002">
-<meta name="twitter:image" content="{SITE}assets/img/share-card.jpg">
+<meta property="og:image:alt" content="Holldorf Garage Doors: garage doors, done right. Sales, installation, repairs and openers. Baldwin, WI. 715-928-3002">
+<meta name="twitter:image" content="{SITE}assets/img/share-card-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -269,7 +269,7 @@ def cta(root, heading):
     return f'''  <section class="cta-band">
     <div class="wrap cta-band__in">
       <h2>{heading}</h2>
-      <p>Free estimates around Baldwin and western Wisconsin. Call, or tell us about the door online.</p>
+      <p>Free estimates around Baldwin, western Wisconsin and Minnesota. Call, or tell us about the door online.</p>
       <div class="hero__ctas">
         <a class="btn btn--red" href="tel:{TEL}"><svg><use href="#i-phone"/></svg> {PHONE}</a>
         <a class="btn btn--ghost" href="{root}free-estimate/">Get a free estimate <svg><use href="#i-arrow"/></svg></a>
@@ -346,7 +346,7 @@ def build_work():
             crumbs_ld([('Home', ''), ('Our Work', 'work/'), (c['name'], f'work/{c["slug"]}/')]),
             {'@context': 'https://schema.org', '@type': 'Service', 'name': c['h1'].replace('&amp;', '&'),
              'serviceType': 'Garage door installation', 'description': c['meta'], 'url': SITE + f'work/{c["slug"]}/',
-             'areaServed': 'Baldwin, WI and western Wisconsin', 'provider': BUSINESS,
+             'areaServed': 'Baldwin, WI, western Wisconsin and Minnesota', 'provider': BUSINESS,
              'image': [SITE + f'assets/img/photos/{p["file"]}-1600.webp' for p in photos]},
             {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
                 {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}} for f in c['faqs']]},
@@ -369,6 +369,47 @@ def build_estimate():
         ld=[crumbs_ld([('Home', ''), ('Free Estimate', 'free-estimate/')])]))
 
 
+def before_after():
+    """Homepage before/after slider, from data['before_after']. Add a pair there and rebuild;
+    the arrows appear once there are two or more jobs."""
+    pairs = data.get('before_after', [])
+
+    def img(p, k):
+        n = p[k]
+        return (f'<img class="bat__img bat__img--{k}" loading="lazy" src="assets/img/photos/{n}-1152.webp" '
+                f'srcset="assets/img/photos/{n}-700.webp 700w, assets/img/photos/{n}-1152.webp 1152w" '
+                f'sizes="(max-width: 1020px) 100vw, 600px" alt="{esc(p["alt_" + k])}" width="{p["w"]}" height="{p["h"]}">')
+    slides = ''.join(
+        f'\n          <div class="bat__slide{" is-active" if i == 0 else ""}" data-cap="{esc(p["caption"])}"'
+        f'{"" if i == 0 else " hidden"}>{img(p, "before")}{img(p, "after")}</div>' for i, p in enumerate(pairs))
+    many = len(pairs) > 1
+    nav = ''
+    if many:
+        nav = ('\n          <div class="bat__nav">'
+               '\n            <button type="button" class="bat__arrow" data-step="-1" aria-label="Previous job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>'
+               f'\n            <span class="bat__count" aria-live="polite">1 / {len(pairs)}</span>'
+               '\n            <button type="button" class="bat__arrow" data-step="1" aria-label="Next job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
+               '\n          </div>')
+    plate_svg = ('<svg viewBox="0 0 64 56" aria-hidden="true"><path class="hd-mark__house" d="M32 2.5 1.5 22.5V29H6v25h52V29h4.5v-6.5Z"/>'
+                 '<rect class="hd-mark__door" x="14" y="30" width="36" height="24"/><g class="hd-mark__panels"><rect x="17" y="33" width="30" height="3.2"/>'
+                 '<rect x="17" y="38" width="30" height="3.2"/><rect x="17" y="43" width="30" height="3.2"/><rect x="17" y="48" width="30" height="3.2"/></g></svg>')
+    cap = esc(pairs[0]['caption']) if pairs else ''
+    return (f'      <figure class="bat{" bat--many" if many else ""}" data-reveal data-state="before">\n'
+            f'        <div class="bat__frame">{slides}\n'
+            '          <span class="bat__tag" aria-live="polite">Before</span>\n'
+            f'          <div class="bat__door" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span class="bat__plate">{plate_svg}Holldorf</span></div>\n'
+            '        </div>\n'
+            '        <div class="bat__bar">\n'
+            '          <div class="bat__switch" role="group" aria-label="Show the before or after photo">\n'
+            '            <span class="bat__thumb" aria-hidden="true"></span>\n'
+            '            <button type="button" data-show="before" aria-pressed="true">Before</button>\n'
+            '            <button type="button" data-show="after" aria-pressed="false">After</button>\n'
+            f'          </div>{nav}\n'
+            f'          <figcaption class="bat__cap">{cap}</figcaption>\n'
+            '        </div>\n'
+            '      </figure>')
+
+
 def build_index():
     p = ROOT / 'index.html'
     s = p.read_text()
@@ -377,6 +418,7 @@ def build_index():
         'footer': footer('', '') + f'\n\n<script src="assets/js/builder.js?v={VERSION}" defer></script>\n<script src="assets/js/main.js?v={VERSION}" defer></script>\n<script src="assets/js/estimate.js?v={VERSION}" defer></script>',
         'hero-drawing': hero_svg(),
         'intro-badge': plate(),
+        'before-after': before_after(),
     }
     for name, content in blocks.items():
         pat = re.compile(r'(<!-- BUILD:%s -->).*?(<!-- /BUILD:%s -->)' % (re.escape(name), re.escape(name)), re.S)
@@ -386,9 +428,9 @@ def build_index():
     s = re.sub(r'href="assets/css/site\.css(\?v=\d+)?"', f'href="assets/css/site.css?v={VERSION}"', s)
     if '<link rel="canonical"' not in s:
         s = s.replace('<meta name="theme-color"', f'<link rel="canonical" href="{SITE}">\n<meta property="og:url" content="{SITE}">\n<meta name="theme-color"', 1)
-    s = s.replace('<meta property="og:image" content="assets/img/share-card.jpg">', f'<meta property="og:image" content="{SITE}assets/img/share-card.jpg">')
+    s = s.replace('<meta property="og:image" content="assets/img/share-card-2.jpg">', f'<meta property="og:image" content="{SITE}assets/img/share-card-2.jpg">')
     if 'og:image:width' not in s:
-        s = s.replace(f'<meta property="og:image" content="{SITE}assets/img/share-card.jpg">', f'<meta property="og:image" content="{SITE}assets/img/share-card.jpg">\n' + OG_TAGS, 1)
+        s = s.replace(f'<meta property="og:image" content="{SITE}assets/img/share-card-2.jpg">', f'<meta property="og:image" content="{SITE}assets/img/share-card-2.jpg">\n' + OG_TAGS, 1)
     p.write_text(s)
     print('wrote index.html')
 

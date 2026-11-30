@@ -5,7 +5,7 @@
   var form = document.getElementById('builder-form');
   if (!svg || !form) return;
 
-  var W = 400, H = 270, GROUND = 244, FT = 12.5; // px per foot
+  var W = 400, H = 270, GROUND = 244;
   var FINISH = {
     white:    { base: '#f3f2ee', dark: '#c6c4bc', light: '#ffffff', label: 'White' },
     almond:   { base: '#e6dcc6', dark: '#bdb196', light: '#f6f0e2', label: 'Almond' },
@@ -16,20 +16,20 @@
     charcoal: { base: '#45494d', dark: '#2a2d30', light: '#62676c', label: 'Charcoal' },
     black:    { base: '#202225', dark: '#0e0f11', light: '#3a3d41', label: 'Black' }
   };
-  var SIDING = {
-    gray:   { fill: 'url(#lap-gray)',   trim: '#f1f0ec', fascia: '#f1f0ec', label: 'gray lap siding' },
-    white:  { fill: 'url(#lap-white)',  trim: '#2a2d30', fascia: '#2a2d30', label: 'white lap siding' },
-    tan:    { fill: 'url(#lap-tan)',    trim: '#f4f1ea', fascia: '#f4f1ea', label: 'tan lap siding' },
-    blue:   { fill: 'url(#lap-blue)',   trim: '#f1f0ec', fascia: '#f1f0ec', label: 'blue lap siding' },
-    sage:   { fill: 'url(#lap-sage)',   trim: '#f1f0ec', fascia: '#f1f0ec', label: 'sage lap siding' },
-    batten: { fill: 'url(#batten)',     trim: '#e9e3d6', fascia: '#2b211a', label: 'brown board-and-batten' },
-    red:    { fill: 'url(#rib-red)',    trim: '#f1f0ec', fascia: '#f1f0ec', label: 'red steel' },
-    steel:  { fill: 'url(#rib-steel)',  trim: '#f1f0ec', fascia: '#3a3f44', label: 'gray steel' },
-    black:  { fill: 'url(#rib-black)',  trim: '#151719', fascia: '#151719', label: 'black steel' }
-  };
   var STYLE = { raised: 'Raised panel', long: 'Long panel', carriage: 'Carriage house', flush: 'Flush modern', ribbed: 'Commercial ribbed' };
   var WIN = { none: 'no windows', top: 'top-row windows', side: 'side-stack windows', full: 'full-view glass' };
-  var SIZE = { '9x7': '9×7 single', '16x7': '16×7 double', '10x10': '10×10 shop', '12x12': '12×12 barn' };
+  // The garage wall is a fixed neutral backdrop (no siding choice: Holldorf doesn't sell siding)
+  var WALL = { fill: 'url(#lap-gray)', trim: '#f1f0ec', fascia: '#f1f0ec' };
+  var DEF_W = 16, DEF_H = 7;
+  function feet(v, def, lo, hi) {
+    var n = parseFloat(v);
+    if (!isFinite(n) || n <= 0) return def;
+    return Math.min(hi, Math.max(lo, n));
+  }
+  function ft(n) {
+    var whole = Math.floor(n), half = n - whole >= 0.5;
+    return whole + (half ? '½' : '');
+  }
 
   function lap(id, base, shadow, hi) {
     return '<pattern id="' + id + '" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="' + base + '"/><rect y="7.3" width="10" height="1.7" fill="' + shadow + '"/><rect width="10" height=".8" fill="' + hi + '"/></pattern>';
@@ -81,11 +81,15 @@
 
   function draw() {
     var o = {};
-    ['style', 'finish', 'windows', 'size', 'siding'].forEach(function (k) { o[k] = form.elements[k].value; });
-    o.stone = form.elements.stone.checked;
-    var f = FINISH[o.finish], s = SIDING[o.siding];
+    ['style', 'finish', 'windows'].forEach(function (k) { o[k] = form.elements[k].value; });
+    var wIn = form.elements.width.value, hIn = form.elements.height.value;
+    o.w = feet(wIn, DEF_W, 6, 40); o.h = feet(hIn, DEF_H, 6, 20);
+    var custom = wIn !== '' || hIn !== '';
+    var f = FINISH[o.finish], s = WALL;
     var frame = f.glassFrame || f.dark;
-    var dims = o.size.split('x').map(Number);
+    var dims = [o.w, o.h];
+    // shrink the drawing scale for big doors so they still fit under the roof line
+    var FT = Math.min(12.5, 352 / dims[0], 160 / dims[1]);
     var dw = dims[0] * FT, dh = dims[1] * FT;
     var dx = (W - dw) / 2, dy = GROUND - dh;
     var sections = dims[1] <= 7 ? 4 : dims[1] <= 10 ? 5 : 6;
@@ -102,11 +106,6 @@
     out += '<polyline points="-6,' + (eaveY + 3) + ' 200,' + (peakY - 1) + ' 406,' + (eaveY + 3) + '" fill="none" stroke="' + s.fascia + '" stroke-width="9" stroke-linejoin="miter"/>';
     out += '<polyline points="-6,' + (eaveY + 9) + ' 200,' + (peakY + 5) + ' 406,' + (eaveY + 9) + '" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>';
 
-    // stone wainscot
-    if (o.stone) {
-      var sh = 30;
-      out += r(0, GROUND - sh, W, sh, 'url(#stone)') + r(0, GROUND - sh - 3, W, 3, '#d8d3c8');
-    }
     // driveway
     out += r(0, GROUND, W, H - GROUND, '#a7a49b') + r(dx - 16, GROUND, dw + 32, H - GROUND, 'url(#slab)') + r(0, GROUND, W, 1.5, 'rgba(0,0,0,.28)');
 
@@ -182,17 +181,18 @@
     out += r(dx, GROUND - 2, dw, 2, '#151515') + r(dx, dy, dw, 4, 'rgba(0,0,0,.2)');
     svg.innerHTML = out;
 
-    var summary = SIZE[o.size] + ' · ' + STYLE[o.style] + ' · ' + f.label + ' · ' + WIN[o.windows];
-    var wall = s.label + (o.stone ? ' with stone' : '');
-    document.getElementById('build-summary').textContent = summary + ' · on ' + wall;
+    var size = ft(o.w) + '×' + ft(o.h) + ' ft' + (custom ? '' : ' (example size)');
+    var summary = size + ' · ' + STYLE[o.style] + ' · ' + f.label + ' · ' + WIN[o.windows];
+    document.getElementById('build-summary').textContent = summary;
     var h = 0, key = JSON.stringify(o);
     for (var j = 0; j < key.length; j++) h = (h * 31 + key.charCodeAt(j)) % 9000;
     document.getElementById('ticket-no').textContent = '#HD-' + (1000 + h);
-    svg.setAttribute('aria-label', 'Preview: ' + summary + ' on ' + wall);
+    svg.setAttribute('aria-label', 'Preview: ' + summary);
     form.dataset.summary = summary;
   }
 
   form.addEventListener('change', draw);
+  form.addEventListener('input', draw);
   draw();
 
   document.getElementById('quote-build').addEventListener('click', function () {

@@ -161,7 +161,7 @@
         },
         {
           "q": "Can I see what a door will look like before I buy it?",
-          "a": "Try the Door Builder on our homepage to see styles, colors and windows on different siding. Send your build with your estimate request and we'll price that door."
+          "a": "Try the Door Builder on our homepage to try styles, colors, windows and any size you need. Send your build with your estimate request and we'll price that door."
         },
         {
           "q": "Are estimates really free?",
@@ -259,6 +259,17 @@
       "cta": "Need a door for the shop?",
       "cover": "red-barn-commercial",
       "eyebrow": "Built to work"
+    }
+  ],
+  "before_after": [
+    {
+      "before": "before-after-before",
+      "after": "before-after-after",
+      "w": 1152,
+      "h": 490,
+      "caption": "Three-door replacement",
+      "alt_before": "Before: three worn, stained carriage-style garage doors",
+      "alt_after": "After: three new almond raised-panel garage doors on the same garage"
     }
   ]
 }

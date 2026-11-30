@@ -300,6 +300,7 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 .bat { margin: 0; }
 .bat__frame { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1152 / 490; background: var(--ink); box-shadow: 14px 14px 0 var(--ink); }
 .bat__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bat__slide[hidden] { display: none; }
 .bat__img--after { visibility: hidden; }
 .bat[data-state="after"] .bat__img--after { visibility: visible; }
 .bat[data-state="after"] .bat__img--before { visibility: hidden; }
@@ -655,3 +656,25 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
   .js .plan .ln { stroke-dashoffset: 0; }
   .js .plan .dotc, .js .plan .fade { opacity: 1; }
 }
+
+/* ---- Revision 2: typed door size, real logo, before/after arrows, Minnesota ---- */
+.sizes { display: flex; align-items: flex-end; gap: 10px; }
+.size-box { display: grid; gap: 4px; flex: 1; max-width: 150px; position: relative; }
+.size-box > span { font: 700 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.size-box input { width: 100%; height: 46px; padding: 0 34px 0 12px; border: 2px solid rgba(255,255,255,.35); border-radius: 8px; background: rgba(255,255,255,.08); color: inherit; font: 800 1.15rem/1 var(--head); -moz-appearance: textfield; appearance: textfield; }
+.size-box input::-webkit-outer-spin-button, .size-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.size-box input::placeholder { color: inherit; opacity: .35; }
+.size-box input:focus { outline: none; border-color: var(--red); background: rgba(255,255,255,.14); }
+.size-box em { position: absolute; right: 12px; bottom: 15px; font: 700 .8rem/1 var(--body); font-style: normal; opacity: .6; pointer-events: none; }
+.sizes__x { font: 800 1.3rem/1 var(--head); padding-bottom: 12px; opacity: .6; }
+.sizes__hint { margin: 8px 0 0; font-size: .82rem; opacity: .7; }
+.why__logo { display: block; width: 150px; height: auto; margin: 0 0 14px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.12)); }
+.footer__logo img { display: block; width: 120px; height: auto; }
+.bat__nav { display: inline-flex; align-items: center; gap: 10px; }
+.bat__arrow { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.bat__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bat__arrow:hover { background: var(--ink); color: var(--white); }
+.bat__arrow:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.bat__count { font: 800 .9rem/1 var(--head); letter-spacing: .1em; min-width: 3.2em; text-align: center; }
+.towns .towns__mn { border: 2px dashed var(--red); color: var(--white); }
+@media (max-width: 1020px) { .why__logo { width: 120px; } }
