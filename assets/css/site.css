@@ -296,34 +296,7 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 
 /* Why */
 .why__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-/* Before / after toggle: a garage door drops and lifts to swap the photos */
-.bat { margin: 0; }
-.bat__frame { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1152 / 490; background: var(--ink); box-shadow: 14px 14px 0 var(--ink); }
-.bat__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.bat__slide[hidden] { display: none; }
-.bat__img--after { visibility: hidden; }
-.bat[data-state="after"] .bat__img--after { visibility: visible; }
-.bat[data-state="after"] .bat__img--before { visibility: hidden; }
-.bat__tag { position: absolute; z-index: 1; top: 12px; left: 12px; font: 800 .95rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px 6px; background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
-.bat[data-state="after"] .bat__tag { background: var(--red); border-color: var(--red); color: var(--white); }
-.bat__door { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; transform: translateY(-101%); box-shadow: 0 12px 26px rgba(0,0,0,.45); }
-.bat__door i { flex: 1; background: linear-gradient(180deg, #f6f5f1 0%, #e9e8e2 86%, #c9c7c0 92%, #f8f7f3 96%, #dddcd6 100%); position: relative; }
-.bat__door i::before { content: ""; position: absolute; inset: 14% 2.5%; background: repeating-linear-gradient(90deg, #e3e2dc 0 10.6%, transparent 10.6% 12.5%); box-shadow: inset 0 -2px 0 rgba(0,0,0,.04); }
-.bat__door b { height: 7px; background: #1c1c1c; }
-.bat__plate { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 7px; border-radius: 4px; color: var(--white); --mark-door: #1e2226;
-  font: 800 1.3rem/1 var(--head); letter-spacing: .06em; text-transform: uppercase;
-  background: linear-gradient(160deg, #3a4148, #1a1e22); box-shadow: inset 0 0 0 2px #15181b, inset 0 0 0 4px var(--red), 0 6px 14px rgba(0,0,0,.35); }
-.bat__plate svg { width: 26px; height: 23px; }
-.bat.is-swapping .bat__door { animation: bat-door 1.35s cubic-bezier(.6,.02,.3,1) forwards; }
-@keyframes bat-door { 0% { transform: translateY(-101%); } 38% { transform: translateY(0); } 52% { transform: translateY(0); } 100% { transform: translateY(-101%); } }
-.bat__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
-.bat__switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 4px; }
-.bat__switch button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; padding: 11px 26px 10px; font: 800 1.05rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); border-radius: 999px; transition: color .25s; }
-.bat__switch button[aria-pressed="true"] { color: var(--white); }
-.bat__switch button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.bat__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ink); transition: transform .45s cubic-bezier(.6,.02,.3,1), background .3s; }
-.bat[data-state="after"] .bat__thumb { transform: translateX(100%); background: var(--red); }
-.bat__cap { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+/* Before / after: see the compare slider rules near the end */
 .why h2 { font-size: clamp(2rem, 3.3vw, 2.9rem); }
 .why__lede { font-size: 1.1rem; color: var(--muted); }
 .checks { list-style: none; padding: 0; margin: 10px 0 30px; display: grid; gap: 16px; }
@@ -625,10 +598,6 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
   .cplate__list li { grid-template-columns: 20px 1fr; }
   .cplate__list li span { display: none; }
   .howto span { font-size: .82rem; }
-  .bat__frame { box-shadow: 8px 8px 0 var(--ink); }
-  .bat__bar { justify-content: center; }
-  .bat__switch button { padding: 10px 20px 9px; }
-  .bat__plate { font-size: .95rem; padding: 6px 10px 5px; }
   .footer__grid { grid-template-columns: 1fr; gap: 16px; }
   .mosaic { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
   .mtile--1 { grid-row: auto; }
@@ -688,3 +657,26 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 /* Intro door: Taden's logo mounted on the door */
 .di-logo { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); width: clamp(240px, 32vw, 440px); height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); pointer-events: none; }
 @media (max-width: 700px) { .di-logo { width: 70vw; } }
+
+/* Before/after: drag the line to compare */
+.bat { margin: 0; }
+.bat__frame { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1152 / 490; background: var(--ink); box-shadow: 14px 14px 0 var(--ink); --x: 50%; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.bat__slide { position: absolute; inset: 0; }
+.bat__slide[hidden] { display: none; }
+.bat__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.bat__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.bat__tag { position: absolute; z-index: 2; top: 12px; font: 800 .95rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px 6px; pointer-events: none; transition: opacity .2s; }
+.bat__tag--before { left: 12px; background: var(--white); color: var(--ink); }
+.bat__tag--after { right: 12px; background: var(--red); color: var(--white); }
+.bat__line { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--white); box-shadow: 0 0 10px rgba(0,0,0,.45); pointer-events: none; }
+.bat__knob { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--red); border: 3px solid var(--white); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.4); transition: transform .15s; }
+.bat__knob svg { width: 24px; height: 24px; fill: none; stroke: var(--white); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bat__range { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.bat__range:focus-visible + .bat__line, .bat__frame:focus-within .bat__knob { outline: 3px solid var(--caution); outline-offset: 3px; }
+.bat__frame:active .bat__knob { transform: scale(1.1); }
+.bat__frame.is-nudge { transition: none; }
+.bat__frame.is-nudge .bat__before, .bat__frame.is-nudge .bat__line { transition: clip-path .6s ease-in-out, left .6s ease-in-out; }
+.bat__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+.bat__cap { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.bat__hint { font: 700 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+@media (max-width: 760px) { .bat__frame { box-shadow: 8px 8px 0 var(--ink); } .bat__knob { width: 42px; height: 42px; margin: -21px 0 0 -21px; } .bat__bar { justify-content: center; } }

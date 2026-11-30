@@ -370,18 +370,19 @@ def build_estimate():
 
 
 def before_after():
-    """Homepage before/after slider, from data['before_after']. Add a pair there and rebuild;
-    the arrows appear once there are two or more jobs."""
+    """Homepage before/after: drag the line to compare. Jobs come from data['before_after'];
+    add a pair there and rebuild. Arrows appear once there are two or more jobs.
+    Looks best when the before and after are shot from the same spot."""
     pairs = data.get('before_after', [])
 
     def img(p, k):
         n = p[k]
-        return (f'<img class="bat__img bat__img--{k}" loading="lazy" src="assets/img/photos/{n}-1152.webp" '
+        return (f'<img class="bat__img bat__img--{k}" loading="lazy" draggable="false" src="assets/img/photos/{n}-1152.webp" '
                 f'srcset="assets/img/photos/{n}-700.webp 700w, assets/img/photos/{n}-1152.webp 1152w" '
                 f'sizes="(max-width: 1020px) 100vw, 600px" alt="{esc(p["alt_" + k])}" width="{p["w"]}" height="{p["h"]}">')
     slides = ''.join(
-        f'\n          <div class="bat__slide{" is-active" if i == 0 else ""}" data-cap="{esc(p["caption"])}"'
-        f'{"" if i == 0 else " hidden"}>{img(p, "before")}{img(p, "after")}</div>' for i, p in enumerate(pairs))
+        f'\n          <div class="bat__slide" data-cap="{esc(p["caption"])}"{"" if i == 0 else " hidden"}>'
+        f'{img(p, "after")}<div class="bat__before">{img(p, "before")}</div></div>' for i, p in enumerate(pairs))
     many = len(pairs) > 1
     nav = ''
     if many:
@@ -390,25 +391,19 @@ def before_after():
                f'\n            <span class="bat__count" aria-live="polite">1 / {len(pairs)}</span>'
                '\n            <button type="button" class="bat__arrow" data-step="1" aria-label="Next job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
                '\n          </div>')
-    plate_svg = ('<svg viewBox="0 0 64 56" aria-hidden="true"><path class="hd-mark__house" d="M32 2.5 1.5 22.5V29H6v25h52V29h4.5v-6.5Z"/>'
-                 '<rect class="hd-mark__door" x="14" y="30" width="36" height="24"/><g class="hd-mark__panels"><rect x="17" y="33" width="30" height="3.2"/>'
-                 '<rect x="17" y="38" width="30" height="3.2"/><rect x="17" y="43" width="30" height="3.2"/><rect x="17" y="48" width="30" height="3.2"/></g></svg>')
     cap = esc(pairs[0]['caption']) if pairs else ''
-    return (f'      <figure class="bat{" bat--many" if many else ""}" data-reveal data-state="before">\n'
-            f'        <div class="bat__frame">{slides}\n'
-            '          <span class="bat__tag" aria-live="polite">Before</span>\n'
-            f'          <div class="bat__door" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span class="bat__plate">{plate_svg}Holldorf</span></div>\n'
+    return (f'      <figure class="bat" data-reveal>\n'
+            f'        <div class="bat__frame" style="--x:50%">{slides}\n'
+            '          <span class="bat__tag bat__tag--before" aria-hidden="true">Before</span>\n'
+            '          <span class="bat__tag bat__tag--after" aria-hidden="true">After</span>\n'
+            '          <div class="bat__line" aria-hidden="true"><span class="bat__knob"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>\n'
+            '          <input class="bat__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="Drag to compare before and after">\n'
             '        </div>\n'
-            '        <div class="bat__bar">\n'
-            '          <div class="bat__switch" role="group" aria-label="Show the before or after photo">\n'
-            '            <span class="bat__thumb" aria-hidden="true"></span>\n'
-            '            <button type="button" data-show="before" aria-pressed="true">Before</button>\n'
-            '            <button type="button" data-show="after" aria-pressed="false">After</button>\n'
-            f'          </div>{nav}\n'
+            f'        <div class="bat__bar">{nav}\n'
             f'          <figcaption class="bat__cap">{cap}</figcaption>\n'
+            '          <span class="bat__hint" aria-hidden="true">Drag to compare</span>\n'
             '        </div>\n'
             '      </figure>')
-
 
 def build_index():
     p = ROOT / 'index.html'

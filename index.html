@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202611301542">
+<link rel="stylesheet" href="assets/css/site.css?v=202611301552">
 <script>
   /* The garage-door intro plays on every load of the homepage (refresh included).
      Skipped only when arriving at a section link like /#services, so those land straight on the section. */
@@ -315,19 +315,17 @@
   <section class="section why">
     <div class="wrap why__grid">
 <!-- BUILD:before-after -->
-      <figure class="bat" data-reveal data-state="before">
-        <div class="bat__frame">
-          <div class="bat__slide is-active" data-cap="Three-door replacement"><img class="bat__img bat__img--before" loading="lazy" src="assets/img/photos/before-after-before-1152.webp" srcset="assets/img/photos/before-after-before-700.webp 700w, assets/img/photos/before-after-before-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="Before: three worn, stained carriage-style garage doors" width="1152" height="490"><img class="bat__img bat__img--after" loading="lazy" src="assets/img/photos/before-after-after-1152.webp" srcset="assets/img/photos/before-after-after-700.webp 700w, assets/img/photos/before-after-after-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="After: three new almond raised-panel garage doors on the same garage" width="1152" height="490"></div>
-          <span class="bat__tag" aria-live="polite">Before</span>
-          <div class="bat__door" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span class="bat__plate"><svg viewBox="0 0 64 56" aria-hidden="true"><path class="hd-mark__house" d="M32 2.5 1.5 22.5V29H6v25h52V29h4.5v-6.5Z"/><rect class="hd-mark__door" x="14" y="30" width="36" height="24"/><g class="hd-mark__panels"><rect x="17" y="33" width="30" height="3.2"/><rect x="17" y="38" width="30" height="3.2"/><rect x="17" y="43" width="30" height="3.2"/><rect x="17" y="48" width="30" height="3.2"/></g></svg>Holldorf</span></div>
+      <figure class="bat" data-reveal>
+        <div class="bat__frame" style="--x:50%">
+          <div class="bat__slide" data-cap="Three-door replacement"><img class="bat__img bat__img--after" loading="lazy" draggable="false" src="assets/img/photos/before-after-after-1152.webp" srcset="assets/img/photos/before-after-after-700.webp 700w, assets/img/photos/before-after-after-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="After: three new almond raised-panel garage doors on the same garage" width="1152" height="490"><div class="bat__before"><img class="bat__img bat__img--before" loading="lazy" draggable="false" src="assets/img/photos/before-after-before-1152.webp" srcset="assets/img/photos/before-after-before-700.webp 700w, assets/img/photos/before-after-before-1152.webp 1152w" sizes="(max-width: 1020px) 100vw, 600px" alt="Before: three worn, stained carriage-style garage doors" width="1152" height="490"></div></div>
+          <span class="bat__tag bat__tag--before" aria-hidden="true">Before</span>
+          <span class="bat__tag bat__tag--after" aria-hidden="true">After</span>
+          <div class="bat__line" aria-hidden="true"><span class="bat__knob"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+          <input class="bat__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="Drag to compare before and after">
         </div>
         <div class="bat__bar">
-          <div class="bat__switch" role="group" aria-label="Show the before or after photo">
-            <span class="bat__thumb" aria-hidden="true"></span>
-            <button type="button" data-show="before" aria-pressed="true">Before</button>
-            <button type="button" data-show="after" aria-pressed="false">After</button>
-          </div>
           <figcaption class="bat__cap">Three-door replacement</figcaption>
+          <span class="bat__hint" aria-hidden="true">Drag to compare</span>
         </div>
       </figure>
 <!-- /BUILD:before-after -->
@@ -493,9 +491,9 @@
   <button class="lb-nav lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
 </div>
 
-<script src="assets/js/builder.js?v=202611301542" defer></script>
-<script src="assets/js/main.js?v=202611301542" defer></script>
-<script src="assets/js/estimate.js?v=202611301542" defer></script>
+<script src="assets/js/builder.js?v=202611301552" defer></script>
+<script src="assets/js/main.js?v=202611301552" defer></script>
+<script src="assets/js/estimate.js?v=202611301552" defer></script>
 <!-- /BUILD:footer -->
 </body>
 </html>

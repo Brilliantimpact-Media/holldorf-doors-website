@@ -234,46 +234,35 @@
     setSym('bang');
   }
 
-  /* ---------- Before / after: toggle, plus arrows when there are several jobs ---------- */
+  /* ---------- Before / after: drag to compare, arrows when there are several jobs ---------- */
   $$('.bat').forEach(function (fig) {
-    var tag = $('.bat__tag', fig), btns = $$('.bat__switch button', fig), busy = false;
-    var slides = $$('.bat__slide', fig), cur = 0, cap = $('.bat__cap', fig), count = $('.bat__count', fig);
-    var show = function (state) {
-      fig.dataset.state = state;
-      tag.textContent = state === 'after' ? 'After' : 'Before';
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === state); });
-    };
-    // The door drops over the photo, the photo changes while it's shut, then the door lifts
-    var swap = function (fn) {
-      if (reduced) { fn(); return; }
-      busy = true;
-      fig.classList.toggle('is-swapping', false); void fig.offsetWidth;
-      fig.classList.add('is-swapping');
-      setTimeout(fn, 600);
-      setTimeout(function () { fig.classList.toggle('is-swapping', false); busy = false; }, 1400);
-    };
-    btns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var want = btn.dataset.show;
-        if (busy || fig.dataset.state === want) return;
-        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
-        swap(function () { show(want); });
-      });
-    });
+    var frame = $('.bat__frame', fig), range = $('.bat__range', fig), slides = $$('.bat__slide', fig);
+    var cap = $('.bat__cap', fig), count = $('.bat__count', fig), cur = 0;
+    var set = function (v) { frame.style.setProperty('--x', v + '%'); range.value = v; };
+    range.addEventListener('input', function () { frame.style.setProperty('--x', range.value + '%'); });
     var go = function (i) {
       cur = (i + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.hidden = k !== cur; s.classList.toggle('is-active', k === cur); });
-      show('before');
+      slides.forEach(function (s, k) { s.hidden = k !== cur; });
+      set(50);
       if (cap) cap.textContent = slides[cur].dataset.cap || '';
       if (count) count.textContent = (cur + 1) + ' / ' + slides.length;
     };
-    $$('.bat__arrow', fig).forEach(function (a) {
-      a.addEventListener('click', function () {
-        if (busy) return;
-        var to = cur + Number(a.dataset.step);
-        swap(function () { go(to); });
-      });
+    $$('.bat__arrow', fig).forEach(function (btn) {
+      btn.addEventListener('click', function () { go(cur + Number(btn.dataset.step)); });
     });
+    // One gentle nudge the first time it scrolls into view, so people see it moves
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        frame.classList.add('is-nudge');
+        setTimeout(function () { set(30); }, 400);
+        setTimeout(function () { set(70); }, 1000);
+        setTimeout(function () { set(50); }, 1600);
+        setTimeout(function () { frame.classList.remove('is-nudge'); }, 2300);
+      }, { threshold: 0.6 });
+      io.observe(frame);
+    }
   });
 
   /* ---------- Service area: click a town to see it on the map ---------- */
