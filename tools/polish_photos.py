@@ -26,7 +26,24 @@ PHOTOS = {
     "3.jpg":  ("red-barn-door-and-entry",   (0, 1700)),
     # from the Facebook page (Sept 20 post)
     "fb-wood-triple.jpg": ("wood-look-triple-garage", (190, 1250)),
+    # from Taden, Nov 30 2026 email (Drive links)
+    "td-3392.jpg": ("white-carriage-strap-hinges", (0, 1360)),
+    "td-2588.jpg": ("white-x-brace-carriage", (387, 1667)),
+    "td-2950.jpg": ("cedar-flush-triple", (217, 1367)),
+    "td-3375.jpg": ("walnut-carriage-blue-siding", (326, 1356)),
+    "td-3379.jpg": ("black-flush-side-windows", (163, 1640)),
+    "td-2778.jpg": ("walnut-barn-door", (163, 1682)),
+    "td-3385.jpg": ("almond-raised-panel-new-build", (358, 1356)),
+    "td-3365.jpg": ("black-shop-commercial-triple", (230, 1250)),
+    "td-2915.jpg": ("black-pole-building-pair", (0, 239, 1985, 1139)),
 }
+
+
+def crop_box(im, box):
+    """(top, bottom) keeps the full width; (left, top, right, bottom) also trims the sides."""
+    if len(box) == 2:
+        return (0, box[0], im.width, min(box[1], im.height))
+    return (box[0], box[1], min(box[2], im.width), min(box[3], im.height))
 
 
 def polish(im: Image.Image) -> Image.Image:
@@ -38,9 +55,9 @@ def polish(im: Image.Image) -> Image.Image:
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for src, (name, (top, bottom)) in PHOTOS.items():
+    for src, (name, box) in PHOTOS.items():
         im = ImageOps.exif_transpose(Image.open(SRC / src)).convert("RGB")
-        im = polish(im.crop((0, top, im.width, min(bottom, im.height))))
+        im = polish(im.crop(crop_box(im, box)))
         for w in (1600, 800):
             r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
             r.save(OUT / f"{name}-{w}.webp", "WEBP", quality=80, method=6)

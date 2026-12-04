@@ -1,6 +1,101 @@
 {
   "photos": [
     {
+      "file": "white-carriage-strap-hinges",
+      "w": 800,
+      "h": 453,
+      "tags": [
+        "home"
+      ],
+      "caption": "White carriage door, strap hinges",
+      "alt": "White carriage-style garage door with a window row, black strap hinges and handles on a white board-and-batten garage"
+    },
+    {
+      "file": "white-x-brace-carriage",
+      "w": 800,
+      "h": 427,
+      "tags": [
+        "home"
+      ],
+      "caption": "White carriage doors, black X-braces",
+      "alt": "Two white carriage-style garage doors with black X-brace trim and window rows on a white board-and-batten garage"
+    },
+    {
+      "file": "cedar-flush-triple",
+      "w": 800,
+      "h": 383,
+      "wide": true,
+      "tags": [
+        "home",
+        "modern"
+      ],
+      "caption": "Three cedar-look modern doors",
+      "alt": "Three cedar wood-look flush garage doors with long windows on a black board-and-batten garage"
+    },
+    {
+      "file": "walnut-carriage-blue-siding",
+      "w": 800,
+      "h": 343,
+      "wide": true,
+      "tags": [
+        "home"
+      ],
+      "caption": "Walnut-look carriage doors",
+      "alt": "Walnut wood-look carriage garage doors, double and single, on a blue-sided home with brick columns"
+    },
+    {
+      "file": "black-flush-side-windows",
+      "w": 800,
+      "h": 656,
+      "tags": [
+        "home",
+        "modern"
+      ],
+      "caption": "Black flush door, side windows",
+      "alt": "Black flush modern garage door with four stacked side windows on white lap siding"
+    },
+    {
+      "file": "walnut-barn-door",
+      "w": 800,
+      "h": 506,
+      "tags": [
+        "home"
+      ],
+      "caption": "Walnut barn-style carriage door",
+      "alt": "Dark walnut wood-look carriage garage door with Z-brace barn trim on a white-sided garage"
+    },
+    {
+      "file": "almond-raised-panel-new-build",
+      "w": 800,
+      "h": 333,
+      "tags": [
+        "home"
+      ],
+      "caption": "Almond raised panel, new build",
+      "alt": "Almond raised-panel double and single garage doors on a new garage still in house wrap"
+    },
+    {
+      "file": "black-shop-commercial-triple",
+      "w": 800,
+      "h": 398,
+      "tags": [
+        "shop"
+      ],
+      "caption": "Three commercial doors, black steel shop",
+      "alt": "Three tall black commercial overhead doors with side windows on a black steel shop with stone wainscot"
+    },
+    {
+      "file": "black-pole-building-pair",
+      "w": 800,
+      "h": 363,
+      "wide": true,
+      "tags": [
+        "shop"
+      ],
+      "caption": "Pole building, black long-panel doors",
+      "alt": "Two black long-panel garage doors on a gray steel pole building"
+    },
+    {
       "file": "wood-look-modern-doors",
       "w": 800,
       "h": 544,
