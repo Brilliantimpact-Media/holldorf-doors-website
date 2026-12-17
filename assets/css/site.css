@@ -680,3 +680,23 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
 .bat__cap { font: 700 .78rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .bat__hint { font: 700 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
 @media (max-width: 760px) { .bat__frame { box-shadow: 8px 8px 0 var(--ink); } .bat__knob { width: 42px; height: 42px; margin: -21px 0 0 -21px; } .bat__bar { justify-content: center; } }
+
+/* ============ Header logo: large badge hanging over the red line; shrinks when you scroll ============ */
+:root { --logo-big: 186px; --logo-top: 8px; --logo-overhang: 114px; }   /* overhang = top + big - header (80) */
+.topbar a b { margin-right: 4px; }
+.site-header .brand { position: relative; align-self: stretch; z-index: 2; width: calc(var(--logo-big) * 1.6125); transition: width .35s ease; }
+.site-header .brand__badge { position: absolute; left: 0; top: var(--logo-top); height: var(--logo-big); width: auto; max-width: none; margin: 0;
+  transform-origin: left top; transition: transform .35s ease; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }
+.site-header.is-stuck .brand { width: calc(var(--logo-big) * .4516 * 1.6125); }
+.site-header.is-stuck .brand__badge { transform: scale(.4516); }        /* 84px tall: just past the red line */
+/* room under the header so the hanging logo never sits on a headline */
+.hero__in { padding-top: calc(clamp(44px, 7vh, 80px) + var(--logo-overhang)); }
+.pg-hero__in { height: calc(460px + var(--logo-overhang)); padding-top: var(--logo-overhang); }
+.estimate--page { padding-top: calc(clamp(48px, 6vw, 72px) + var(--logo-overhang)); }
+@media (max-width: 860px) { .nav { z-index: 3; } }
+@media (max-width: 640px) {
+  :root { --logo-big: 130px; --logo-top: 5px; --logo-overhang: 67px; }  /* header is 68 here */
+  .site-header.is-stuck .brand { width: calc(var(--logo-big) * .5385 * 1.6125); }
+  .site-header.is-stuck .brand__badge { transform: scale(.5385); }     /* 70px tall */
+  .pg-hero__in { height: calc(540px + var(--logo-overhang)); }
+}

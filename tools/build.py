@@ -71,14 +71,14 @@ def header(root, home, current=''):
     est = '#estimate' if home == '' else f'{root}free-estimate/'
     return f'''<div class="topbar">
   <div class="wrap topbar__in">
-    <span><b>Free estimates</b> &middot; Residential &amp; commercial &middot; Baldwin, WI</span>
-    <a href="tel:{TEL}"><svg><use href="#i-phone"/></svg> {PHONE}</a>
+    <span>Residential &amp; commercial &middot; Baldwin, WI</span>
+    <a href="tel:{TEL}"><b>Free estimates</b><svg><use href="#i-phone"/></svg> {PHONE}</a>
   </div>
 </div>
 
 <header class="site-header" id="top">
   <div class="wrap site-header__in">
-    <a class="brand" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home"><img class="brand__badge" src="{root}assets/img/logo-nav-120.webp" srcset="{root}assets/img/logo-nav-120.webp 1x, {root}assets/img/logo-nav-240.webp 2x" alt="Holldorf Garage Doors" width="194" height="120"></a>
+    <a class="brand" href="{home or '#top'}" aria-label="Holldorf Garage Doors, home"><img class="brand__badge" src="{root}assets/img/logo-nav-240.webp" srcset="{root}assets/img/logo-nav-240.webp 1x, {root}assets/img/logo-nav-480.webp 2x" alt="Holldorf Garage Doors" width="387" height="240"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="{home}#services">Services</a>
       <a href="{home}#builder">Door Builder</a>
