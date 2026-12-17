@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from hero_drawing import build as hero_svg  # noqa: E402
 from logo import lockup, plate  # noqa: E402
 
-SITE = 'https://brilliantimpact-media.github.io/holldorf-doors-website/'
+SITE = 'https://holldorfdoors.com/'
 VERSION = time.strftime('%Y%m%d%H%M')
 PHONE, TEL = '715-928-3002', '+17159283002'
 EMAIL = 'holldorfgaragedoors@gmail.com'

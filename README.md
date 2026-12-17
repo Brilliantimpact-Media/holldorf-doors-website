@@ -42,9 +42,10 @@ turned on get an instant open.
 
 ## Hosting
 
-GitHub Pages: https://brilliantimpact-media.github.io/holldorf-doors-website/
-(published from `main`). If the site moves to its own domain, change the `<base href>`
-in `404.html` to `/`.
+Live at https://holldorfdoors.com/ on **Sevalla** (static site, deploys `main` automatically,
+no build step, publish directory = repo root, 404 page = `404.html`).
+DNS for holldorfdoors.com is at Namecheap. `SITE` in `tools/build.py` is the public address
+used for canonical links, share images and the sitemap.
 
 ## Estimate form
 
