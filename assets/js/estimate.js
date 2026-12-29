@@ -208,7 +208,11 @@
     var endpoint = (document.querySelector('meta[name="hd-form-endpoint"]') || {}).content;
     if (endpoint) {
       btn.disabled = true;
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      // Leave blank answers out: email is optional, and form services can reject an empty one.
+      var data = new FormData();
+      new FormData(form).forEach(function (v, k) { if (String(v).trim()) data.append(k, v); });
+      data.append('_subject', 'Estimate request: ' + (answers.type || 'garage door') + ' from ' + form.elements.name.value.trim());
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = form.dataset.thanks; })
         .catch(function () {
           btn.disabled = false;
