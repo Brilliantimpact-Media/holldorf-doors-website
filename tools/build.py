@@ -122,7 +122,7 @@ def footer(root, home):
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" type="button" aria-label="Close">&times;</button>
   <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
+  <figure><img alt=""></figure>
   <button class="lb-nav lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
 </div>'''
 
@@ -134,7 +134,7 @@ def figures(root, photos):
         src = f'{root}assets/img/photos/{p["file"]}'
         out.append(f'        <figure class="g{size}" data-tags="{" ".join(p["tags"])}"><button type="button" aria-label="Open photo: {esc(p["caption"])}">'
                    f'<img loading="lazy" decoding="async" src="{src}-800.webp" data-full="{src}-1600.webp" alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}">'
-                   f'</button><figcaption>{esc(p["caption"])}</figcaption></figure>')
+                   f'</button></figure>')
     return '\n'.join(out)
 
 

@@ -122,7 +122,7 @@
 
   var lb = $('#lightbox');
   if (lb && figs.length) {
-    var lbImg = $('img', lb), lbCap = $('figcaption', lb), cur = 0, lastFocus = null;
+    var lbImg = $('img', lb), cur = 0, lastFocus = null;
     var visible = function () { return figs.filter(function (f) { return !f.hidden; }); };
     var show = function (i) {
       var list = visible();
@@ -130,7 +130,6 @@
       var img = $('img', list[cur]);
       lbImg.src = img.dataset.full;
       lbImg.alt = img.alt;
-      lbCap.textContent = $('figcaption', list[cur]).textContent;
     };
     var openLb = function (fig) {
       lastFocus = document.activeElement;

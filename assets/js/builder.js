@@ -10,10 +10,11 @@
     white:    { base: '#f3f2ee', dark: '#c6c4bc', light: '#ffffff', label: 'White' },
     almond:   { base: '#e6dcc6', dark: '#bdb196', light: '#f6f0e2', label: 'Almond' },
     sandtone: { base: '#c9b590', dark: '#a08c68', light: '#ddcba8', label: 'Sandtone' },
-    oak:      { base: 'url(#wood-oak)', dark: '#7a4f27', light: '#d9a46c', glassFrame: '#5c3a1c', label: 'Light oak wood-look' },
+    cedar:    { base: 'url(#wood-cedar)', dark: '#7d3f1b', light: '#d98d58', glassFrame: '#5a2c12', label: 'Cedar wood-look' },
     walnut:   { base: 'url(#wood-walnut)', dark: '#3a2011', light: '#a46a42', glassFrame: '#2c180c', label: 'Walnut wood-look' },
+    darkoak:  { base: 'url(#wood-darkoak)', dark: '#2b1d12', light: '#7d5f43', glassFrame: '#20150c', label: 'Dark oak wood-look' },
+    mahogany: { base: 'url(#wood-mahogany)', dark: '#33100b', light: '#93483a', glassFrame: '#260b07', label: 'Mahogany wood-look' },
     bronze:   { base: '#4b3b2f', dark: '#2f241b', light: '#6a5646', label: 'Bronze' },
-    charcoal: { base: '#45494d', dark: '#2a2d30', light: '#62676c', label: 'Charcoal' },
     black:    { base: '#202225', dark: '#0e0f11', light: '#3a3d41', label: 'Black' }
   };
   var STYLE = { raised: 'Raised panel', long: 'Long panel', carriage: 'Carriage house', flush: 'Flush modern', ribbed: 'Commercial ribbed' };
@@ -56,7 +57,9 @@
     rib('rib-steel', '#7c848b', '#5f666c', '#949ca2', '#6f777d') +
     rib('rib-black', '#25292d', '#141618', '#3a3f44', '#1c1f22') +
     wood('wood-walnut', '#6b3f25', '#7a4a2c', '#5e3620', '#734429', '#3e2213') +
-    wood('wood-oak', '#b57c45', '#c58c52', '#a86f3b', '#bd8449', '#7a4f27') +
+    wood('wood-cedar', '#b4622f', '#c4713b', '#a55526', '#bb6934', '#7d3f1b') +
+    wood('wood-darkoak', '#4c3826', '#59432e', '#402e1e', '#523d2a', '#291b10') +
+    wood('wood-mahogany', '#642318', '#722b1f', '#561c13', '#6b271b', '#34100a') +
     '<pattern id="stone" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#8d887f"/>' +
       '<rect x="1" y="1" width="14" height="6" fill="#a9a398"/><rect x="16" y="1" width="19" height="6" fill="#9a958b"/>' +
       '<rect x="1" y="9" width="21" height="6" fill="#b3ada2"/><rect x="23" y="9" width="12" height="6" fill="#a19b90"/></pattern>' +

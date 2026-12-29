@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202612171459">
+<link rel="stylesheet" href="assets/css/site.css?v=202612282059">
 <script>
   /* The garage-door intro plays on every load of the homepage (refresh included).
      Skipped only when arriving at a section link like /#services, so those land straight on the section. */
@@ -222,12 +222,14 @@
               <label title="White"><input type="radio" name="finish" value="white" checked><span style="--sw:#f3f2ee"></span><em>White</em></label>
               <label title="Almond"><input type="radio" name="finish" value="almond"><span style="--sw:#e6dcc6"></span><em>Almond</em></label>
               <label title="Sandtone"><input type="radio" name="finish" value="sandtone"><span style="--sw:#c9b590"></span><em>Sandtone</em></label>
-              <label title="Light oak wood-look"><input type="radio" name="finish" value="oak"><span style="--sw:linear-gradient(135deg,#c08a52,#93602f)"></span><em>Light oak</em></label>
+              <label title="Cedar wood-look"><input type="radio" name="finish" value="cedar"><span style="--sw:linear-gradient(135deg,#c4713b,#94491f)"></span><em>Cedar</em></label>
               <label title="Walnut wood-look"><input type="radio" name="finish" value="walnut"><span style="--sw:linear-gradient(135deg,#7a4a2c,#4e2c18)"></span><em>Walnut</em></label>
+              <label title="Dark oak wood-look"><input type="radio" name="finish" value="darkoak"><span style="--sw:linear-gradient(135deg,#59432e,#33241a)"></span><em>Dark oak</em></label>
+              <label title="Mahogany wood-look"><input type="radio" name="finish" value="mahogany"><span style="--sw:linear-gradient(135deg,#7a2f22,#481610)"></span><em>Mahogany</em></label>
               <label title="Bronze"><input type="radio" name="finish" value="bronze"><span style="--sw:#4b3b2f"></span><em>Bronze</em></label>
-              <label title="Charcoal"><input type="radio" name="finish" value="charcoal"><span style="--sw:#45494d"></span><em>Charcoal</em></label>
               <label title="Black"><input type="radio" name="finish" value="black"><span style="--sw:#1d1f22"></span><em>Black</em></label>
             </div>
+            <p class="sizes__hint">These are our main options. More are available, just ask.</p>
           </fieldset>
           <fieldset>
             <legend>Windows</legend>
@@ -349,8 +351,8 @@
     <div class="wrap area__grid">
       <div data-reveal>
         <p class="kicker"><span class="kick"><svg class="kick__roof" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19 50 1.5 99 19"/></svg><span class="kick__bay"><span class="kick__text">Service area</span><span class="kick__door" aria-hidden="true"></span></span></span></p>
-        <h2>Based in Baldwin.<br>Working western Wisconsin and Minnesota.</h2>
-        <p>We're out of Baldwin in St. Croix County and regularly work the towns around it, and we take jobs across the river in Minnesota too. Don't see your town? Call anyway. If we can get there, we'll come.</p>
+        <h2>Based out of Baldwin, Wisconsin, serving St.&nbsp;Croix and surrounding areas.</h2>
+        <p>We take jobs across the river in Minnesota too. Don't see your town? Call anyway. If we can get there, we'll come.</p>
         <ul class="towns" aria-label="Towns we serve. Pick one to see it on the map.">
           <li><button type="button" class="town" data-q="Baldwin, WI" data-z="11" aria-pressed="true">Baldwin</button></li><li><button type="button" class="town" data-q="Hammond, WI" data-z="11" aria-pressed="false">Hammond</button></li><li><button type="button" class="town" data-q="Woodville, WI" data-z="11" aria-pressed="false">Woodville</button></li><li><button type="button" class="town" data-q="Roberts, WI" data-z="11" aria-pressed="false">Roberts</button></li><li><button type="button" class="town" data-q="Hudson, WI" data-z="11" aria-pressed="false">Hudson</button></li><li><button type="button" class="town" data-q="New Richmond, WI" data-z="11" aria-pressed="false">New Richmond</button></li><li><button type="button" class="town" data-q="River Falls, WI" data-z="11" aria-pressed="false">River Falls</button></li><li><button type="button" class="town" data-q="Glenwood City, WI" data-z="11" aria-pressed="false">Glenwood City</button></li><li><button type="button" class="town" data-q="Spring Valley, WI" data-z="11" aria-pressed="false">Spring Valley</button></li><li><button type="button" class="town" data-q="Menomonie, WI" data-z="11" aria-pressed="false">Menomonie</button></li><li><button type="button" class="town" data-q="Wilson, WI" data-z="11" aria-pressed="false">Wilson</button></li><li><button type="button" class="town" data-q="Ellsworth, WI" data-z="11" aria-pressed="false">Ellsworth</button></li><li><button type="button" class="town" data-q="Somerset, WI" data-z="11" aria-pressed="false">Somerset</button></li><li><button type="button" class="town" data-q="Houlton, WI" data-z="11" aria-pressed="false">Houlton</button></li><li><button type="button" class="town" data-q="Amery, WI" data-z="11" aria-pressed="false">Amery</button></li><li><button type="button" class="town" data-q="Clear Lake, WI" data-z="11" aria-pressed="false">Clear Lake</button></li><li><button type="button" class="town town--mn" data-q="Minnesota" data-z="7" aria-pressed="false">+ Minnesota</button></li>
         </ul>
@@ -487,13 +489,13 @@
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" type="button" aria-label="Close">&times;</button>
   <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
+  <figure><img alt=""></figure>
   <button class="lb-nav lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
 </div>
 
-<script src="assets/js/builder.js?v=202612171459" defer></script>
-<script src="assets/js/main.js?v=202612171459" defer></script>
-<script src="assets/js/estimate.js?v=202612171459" defer></script>
+<script src="assets/js/builder.js?v=202612282059" defer></script>
+<script src="assets/js/main.js?v=202612282059" defer></script>
+<script src="assets/js/estimate.js?v=202612282059" defer></script>
 <!-- /BUILD:footer -->
 </body>
 </html>
