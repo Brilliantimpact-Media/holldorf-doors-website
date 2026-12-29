@@ -698,3 +698,15 @@ legend { font: 700 .74rem/1 var(--body); letter-spacing: .18em; text-transform: 
   .site-header.is-stuck .brand__badge { transform: scale(.8923); }     /* 58px tall */
   .pg-hero__in { height: calc(540px + var(--logo-overhang)); }
 }
+
+/* ============ Legal pages, footer legal links, contrast fix ============ */
+.trouble .section-head p:last-child { color: #57554f; }   /* 4.5:1+ on the darker tan (ADA) */
+.footer__legal { display: inline-flex; gap: 18px; }
+.legal { padding-top: calc(clamp(40px, 5vw, 60px) + var(--logo-overhang)); }
+.legal__in { max-width: 760px; }
+.legal .crumbs { justify-content: flex-start; color: var(--muted); }
+.legal .crumbs a { color: var(--ink); }
+.legal .crumbs a:hover { color: var(--red); }
+.legal h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 800; margin-bottom: 6px; }
+.legal h2 { font-size: 1.5rem; margin: 30px 0 6px; }
+.legal__date { color: var(--muted); }

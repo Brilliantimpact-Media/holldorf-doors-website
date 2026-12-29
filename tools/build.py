@@ -13,6 +13,7 @@ Writes:
   work/index.html                 all work
   work/<slug>/index.html          Homes, Modern, Shops & Commercial landing pages
   free-estimate/index.html        standalone estimate page
+  privacy-policy/, terms/         legal pages (text in LEGAL below)
   sitemap.xml, robots.txt
 and refreshes the blocks in index.html between <!-- BUILD:name --> markers.
 
@@ -113,6 +114,7 @@ def footer(root, home):
   </div>
   <div class="wrap footer__base">
     <span>&copy; <span id="yr">2026</span> Holldorf Garage Doors LLC</span>
+    <span class="footer__legal"><a href="{root}privacy-policy/">Privacy policy</a><a href="{root}terms/">Terms</a></span>
     <a href="{home or './'}?intro" class="replay">Open the door again &uarr;</a>
   </div>
 </footer>
@@ -364,7 +366,7 @@ def build_estimate():
     body = estimate_block(root, 'h1').replace('class="section estimate"', 'class="section estimate estimate--page"', 1)
     write('free-estimate/index.html', page(
         root, home, title='Free Garage Door Estimate | Holldorf Garage Doors, Baldwin WI',
-        desc='Get a free garage door estimate from Holldorf Garage Doors in Baldwin, WI. Answer a few quick questions about your new door, repair or opener and we’ll call you back.',
+        desc='Get a free garage door estimate in Baldwin, WI. Answer a few quick questions about your new door, repair or opener and we’ll call you back.',
         path='free-estimate/', body=body, current='estimate', js=('main', 'estimate'),
         ld=[crumbs_ld([('Home', ''), ('Free Estimate', 'free-estimate/')])]))
 
@@ -430,8 +432,48 @@ def build_index():
     print('wrote index.html')
 
 
+LEGAL = [
+    ('privacy-policy', 'Privacy Policy', 'How Holldorf Garage Doors handles the information you share on this website, including estimate requests, and how to reach us with privacy questions.', [
+        ('What we collect', 'If you send an estimate request, we receive what you enter: your name, phone number, email address, town, and the details about your door. If you call or email us, we also have what you share with us there.'),
+        ('How we use it', 'We use it to call or email you back, prepare your estimate and schedule your work. We do not sell your information.'),
+        ('How it reaches us', 'Estimate requests come to us by email. An email or form service may carry the message on our behalf, and it handles that message under its own privacy policy.'),
+        ('Maps, fonts and links', 'This site shows a Google map and uses Google Fonts, so your browser connects to Google when you visit. Google may collect information such as your IP address, and the map may set cookies. We also link to our Facebook page. Google and Facebook handle that information under their own privacy policies.'),
+        ('Your choices', 'You can ask what information we have about you, or ask us to correct or delete it, by calling or emailing us.'),
+        ('Changes', 'If we change how we handle your information, we will update this page.'),
+    ]),
+    ('terms', 'Terms &amp; Conditions', 'Terms for using the Holldorf Garage Doors website, including how online estimate requests, the Door Builder and repair tips work.', [
+        ('Using this site', 'This site is here to give you information about our products and services. We work to keep it accurate, but products, finishes and availability can change without notice.'),
+        ('Estimate requests', 'Sending a request through this site starts a conversation. It is not a quote, a booked appointment or a contract. Pricing and scheduling are set once we have talked with you and agreed on the work.'),
+        ('Door Builder', 'The Door Builder is an illustration to help you picture a door. Actual styles, colors, sizes and windows depend on the door you order.'),
+        ('Repair tips', 'The repair information on this site is general. Garage door springs and cables are under high tension and can cause serious injury. If you are not sure, leave the door alone and call us.'),
+        ('Photos and content', 'The text, photos and logo on this site belong to Holldorf Garage Doors or are used with permission. Please do not reuse them without asking.'),
+        ('Other websites', 'We link to other sites, such as Facebook and Google Maps. We are not responsible for what is on them.'),
+        ('Changes', 'We may update these terms. The current version is always on this page.'),
+    ]),
+]
+
+
+def build_legal():
+    root = home = '../'
+    for slug, h1, desc, sections in LEGAL:
+        name = h1.replace('&amp;', '&')
+        secs = ''.join(f'<h2>{t}</h2><p>{x}</p>' for t, x in sections)
+        body = f'''  <section class="section legal">
+    <div class="wrap legal__in">
+      {crumbs_nav([('Home', home), (name, '')])}
+      <h1>{h1}</h1>
+      <p class="legal__date">Last updated December 29, 2026</p>
+      {secs}
+      <h2>Contact</h2>
+      <p>Holldorf Garage Doors LLC, Baldwin, WI 54002<br><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    </div>
+  </section>'''
+        write(f'{slug}/index.html', page(root, home, title=f'{name} | Holldorf Garage Doors', desc=desc, path=f'{slug}/', body=body,
+                                         ld=[crumbs_ld([('Home', ''), (name, f'{slug}/')])]))
+
+
 def build_seo():
-    urls = [''] + ['work/'] + [f'work/{c["slug"]}/' for c in CATS] + ['free-estimate/']
+    urls = [''] + ['work/'] + [f'work/{c["slug"]}/' for c in CATS] + ['free-estimate/', 'privacy-policy/', 'terms/']
     today = time.strftime('%Y-%m-%d')
     body = ''.join(f'\n  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>' for u in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n')
@@ -442,4 +484,5 @@ if __name__ == '__main__':
     build_index()
     build_work()
     build_estimate()
+    build_legal()
     build_seo()
