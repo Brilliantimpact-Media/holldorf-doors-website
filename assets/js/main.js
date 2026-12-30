@@ -65,6 +65,18 @@
     a.addEventListener('click', function () { toggle.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); });
   });
 
+  // Homepage logos: back to the very top. No #top left in the address, since a hash skips the door intro on refresh.
+  $$('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
+
   if (hasIO) {
     // Highlight the section you're in (homepage links are #hash only)
     var links = {};
